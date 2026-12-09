@@ -1,0 +1,191 @@
+class_name GameController
+extends Node
+
+signal game_started
+signal board_changed
+signal selection_changed(position: Vector2i)
+signal legal_destinations_changed(destinations: Array[Vector2i])
+signal turn_changed(team: Piece.Team)
+signal laser_fired(result: LaserEngine.LaserResult)
+signal game_finished(status: GameState.Status)
+signal invalid_action
+signal animation_state_changed(is_animating: bool)
+
+@export var initial_layout: BoardLayout
+
+const NO_SELECTION := Vector2i(-1, -1)
+
+var state: GameState
+var selected_position: Vector2i = NO_SELECTION
+
+
+var is_animating: bool = false
+
+
+func _ready() -> void:
+    start_game()
+
+
+func start_game(layout: BoardLayout = null) -> void:
+    if is_animating:
+        return
+    if layout == null:
+        layout = initial_layout
+
+    if layout == null:
+        layout = BoardLayout.demo()
+
+    var board := layout.create_board()
+
+    if board == null:
+        push_error("Unable to create board")
+        return
+
+    state = GameState.new(board, layout.edition)
+
+    clear_selection()
+
+    game_started.emit()
+    board_changed.emit()
+    turn_changed.emit(state.current_team)
+
+
+func select_cell(position: Vector2i) -> void:
+    if state == null or state.is_finished() or is_animating:
+        return
+
+    if not state.board.is_inside(position):
+        clear_selection()
+        return
+
+    if position == selected_position:
+        clear_selection()
+        return
+
+    if selected_position != NO_SELECTION:
+        if GameRules.can_move(
+            state.board,
+            selected_position,
+            position,
+            state.current_team
+        ):
+            request_move(position)
+            return
+
+    var piece := state.board.get_piece(position)
+
+    if piece == null or piece.team != state.current_team:
+        clear_selection()
+        return
+
+    selected_position = position
+
+    selection_changed.emit(selected_position)
+
+    legal_destinations_changed.emit(
+        get_legal_destinations()
+    )
+
+
+func clear_selection() -> void:
+    selected_position = NO_SELECTION
+
+    selection_changed.emit(NO_SELECTION)
+
+    var empty_destinations: Array[Vector2i] = []
+
+    legal_destinations_changed.emit(empty_destinations)
+
+
+func get_legal_destinations() -> Array[Vector2i]:
+    if state == null or selected_position == NO_SELECTION:
+        return []
+
+    return GameRules.get_legal_destinations(
+        state.board,
+        selected_position,
+        state.current_team
+    )
+
+
+func request_move(destination: Vector2i) -> void:
+    if is_animating:
+        return
+    if selected_position == NO_SELECTION:
+        return
+
+    execute_move(
+        Move.translate(
+            selected_position,
+            destination
+        )
+    )
+
+
+func request_rotation(clockwise: bool = true) -> void:
+    if is_animating:
+        return
+    if selected_position == NO_SELECTION:
+        return
+
+    execute_move(
+        Move.rotate(
+            selected_position,
+            clockwise
+        )
+    )
+
+
+func execute_move(move: Move) -> bool:
+    if state == null or state.is_finished() or is_animating:
+        return false
+
+    if not state.play_move(move, true):
+        invalid_action.emit()
+        return false
+
+    is_animating = true
+
+    clear_selection()
+
+    animation_state_changed.emit(true)
+    laser_fired.emit(state.last_laser)
+
+    return true
+
+
+func request_draw() -> bool:
+    if is_animating:
+        return false
+
+    if state == null:
+        return false
+
+    if not state.claim_draw():
+        return false
+
+    clear_selection()
+    game_finished.emit(state.status)
+
+    return true
+
+
+func finish_animation() -> void:
+    if not is_animating:
+        return
+
+    state.board_before_laser = null
+
+    board_changed.emit()
+
+    if state.is_finished():
+        game_finished.emit(state.status)
+    else:
+        turn_changed.emit(state.current_team)
+
+    is_animating = false
+    animation_state_changed.emit(false)
+
+
+func restart_game() -> void:
+    start_game()

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BoardLayout" format=3 uid="uid://cdh6lrokgdwn4"]
+
+[ext_resource type="Script" uid="uid://bn5b1iusa57px" path="res://core/piece_placement.gd" id="1_pmkef"]
+[ext_resource type="Script" uid="uid://c33vixpf8mu15" path="res://core/board_layout.gd" id="2_fsgkt"]
+
+[resource]
+script = ExtResource("2_fsgkt")
+metadata/_custom_type_script = "uid://c33vixpf8mu15"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BoardLayout" format=3 uid="uid://cfffnpn7eiq2u"]
+
+[ext_resource type="Script" uid="uid://bn5b1iusa57px" path="res://core/piece_placement.gd" id="1_heb2g"]
+[ext_resource type="Script" uid="uid://c33vixpf8mu15" path="res://core/board_layout.gd" id="2_duotv"]
+
+[resource]
+script = ExtResource("2_duotv")
+metadata/_custom_type_script = "uid://c33vixpf8mu15"

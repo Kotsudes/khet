@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cutp2r2gnx27e"]
+
+[ext_resource type="Script" uid="uid://dy4s77hnsc275" path="res://scenes/game/game.gd" id="1_sul5r"]
+[ext_resource type="Script" uid="uid://dk188lsocxwfd" path="res://scenes/board/board_view.gd" id="2_0sr1o"]
+[ext_resource type="Script" uid="uid://di648r8g58fog" path="res://core/game_controller.gd" id="3_kelw5"]
+[ext_resource type="Script" uid="uid://xysr44hjsm61" path="res://scenes/laser/laser_view.gd" id="4_kelw5"]
+
+[node name="Game" type="Node2D" unique_id=1145520210]
+script = ExtResource("1_sul5r")
+
+[node name="BoardView" type="Node2D" parent="." unique_id=1287898956]
+script = ExtResource("2_0sr1o")
+metadata/_custom_type_script = "uid://dk188lsocxwfd"
+
+[node name="GameController" type="Node" parent="." unique_id=2075032689]
+script = ExtResource("3_kelw5")
+metadata/_custom_type_script = "uid://di648r8g58fog"
+
+[node name="LaserView" type="Line2D" parent="." unique_id=309401000]
+script = ExtResource("4_kelw5")
+metadata/_custom_type_script = "uid://xysr44hjsm61"
