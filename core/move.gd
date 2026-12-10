@@ -3,7 +3,9 @@ extends RefCounted
 
 enum Kind {
     TRANSLATION,
-    ROTATION
+    ROTATION,
+    STACK,
+    UNSTACK
 }
 
 var kind: Kind
@@ -44,6 +46,28 @@ static func rotate(
         p_origin,
         p_origin,
         p_clockwise
+    )
+
+
+static func stack(
+    p_origin: Vector2i,
+    p_destination: Vector2i
+) -> Move:
+    return Move.new(
+        Kind.STACK,
+        p_origin,
+        p_destination
+    )
+
+
+static func unstack(
+    p_origin: Vector2i,
+    p_destination: Vector2i
+) -> Move:
+    return Move.new(
+        Kind.UNSTACK,
+        p_origin,
+        p_destination
     )
 
 

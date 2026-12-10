@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BoardLayout" format=3]
+[gd_resource type="Resource" script_class="BoardLayout" format=3 uid="uid://56vt57p7l1fl"]
 
-[ext_resource type="Script" path="res://core/piece_placement.gd" id="1_6jd3v"]
-[ext_resource type="Script" path="res://core/board_layout.gd" id="2_oglye"]
+[ext_resource type="Script" uid="uid://bn5b1iusa57px" path="res://core/piece_placement.gd" id="1_6jd3v"]
+[ext_resource type="Script" uid="uid://c33vixpf8mu15" path="res://core/board_layout.gd" id="2_oglye"]
 
 [sub_resource type="Resource" id="Resource_hntrx"]
 script = ExtResource("1_6jd3v")
@@ -154,3 +154,4 @@ orientation = 1
 script = ExtResource("2_oglye")
 layout_name = "Classic"
 placements = Array[ExtResource("1_6jd3v")]([SubResource("Resource_hntrx"), SubResource("Resource_utt5t"), SubResource("Resource_0ix5x"), SubResource("Resource_0ltqg"), SubResource("Resource_2nj1y"), SubResource("Resource_igycd"), SubResource("Resource_cdr4b"), SubResource("Resource_ug15n"), SubResource("Resource_cl76j"), SubResource("Resource_7doa1"), SubResource("Resource_kaye4"), SubResource("Resource_0yxsp"), SubResource("Resource_gtfe2"), SubResource("Resource_7gi23"), SubResource("Resource_uevrj"), SubResource("Resource_pmkig"), SubResource("Resource_2q60d"), SubResource("Resource_u4dm5"), SubResource("Resource_hgdri"), SubResource("Resource_uujjs"), SubResource("Resource_lw1ya"), SubResource("Resource_0skcq"), SubResource("Resource_v5jn0"), SubResource("Resource_1c0t1"), SubResource("Resource_8n05b"), SubResource("Resource_0qpu2")])
+metadata/_custom_type_script = "uid://c33vixpf8mu15"

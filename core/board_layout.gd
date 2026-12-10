@@ -26,14 +26,16 @@ func add_piece(
     position: Vector2i,
     type: Piece.Type,
     team: Piece.Team,
-    orientation: Piece.Facing
+    orientation: Piece.Facing,
+    stack_size: int = 1
 ) -> void:
     placements.append(
         PiecePlacement.new(
             position,
             type,
             team,
-            orientation
+            orientation,
+            stack_size
         )
     )
 
@@ -112,36 +114,35 @@ func get_piece_count(
             continue
 
         if placement.team == team and placement.type == type:
-            count += 1
+            count += placement.stack_size
 
     return count
-
 
 func is_complete() -> bool:
     if not is_valid():
         return false
 
-    if edition != GameVariant.Edition.KHET_2:
-        return false
+    var expected_counts := GameVariant.get_inventory(edition)
 
-    if placements.size() != 26:
+    if expected_counts.is_empty():
         return false
-
-    var expected_counts: Dictionary = {
-        Piece.Type.PHARAOH: 1,
-        Piece.Type.SPHINX: 1,
-        Piece.Type.SCARAB: 2,
-        Piece.Type.ANUBIS: 2,
-        Piece.Type.PYRAMID: 7,
-        Piece.Type.OBELISK: 0
-    }
 
     for team: Piece.Team in [
         Piece.Team.RED,
         Piece.Team.SILVER
     ]:
-        for type: Piece.Type in expected_counts:
-            if get_piece_count(team, type) != expected_counts[type]:
+        for type: Piece.Type in [
+            Piece.Type.PHARAOH,
+            Piece.Type.PYRAMID,
+            Piece.Type.SCARAB,
+            Piece.Type.ANUBIS,
+            Piece.Type.SPHINX,
+            Piece.Type.OBELISK
+        ]:
+            var expected: int = expected_counts.get(type, 0)
+            var actual := get_piece_count(team, type)
+
+            if actual != expected:
                 return false
 
     return true
