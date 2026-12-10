@@ -39,65 +39,17 @@ func add_piece(
 
 
 func is_valid() -> bool:
-    var board := Board.new()
-    var occupied: Dictionary = {}
-    var pharaohs: Array[int] = [0, 0]
-    var sphinxes: Array[int] = [0, 0]
+    if edition != GameVariant.Edition.KHET_2:
+        return false
 
+    var board := Board.new()
     for placement in placements:
         if placement == null:
             return false
-
-        var position := placement.position
-        var team := placement.team
-
-        if not board.is_inside(position):
+        if not board.place_piece(placement.position, placement.create_piece()):
             return false
 
-        if occupied.has(position):
-            return false
-
-        if not GameRules.can_occupy(position, team):
-            return false
-
-        occupied[position] = true
-
-        match placement.type:
-            Piece.Type.PHARAOH:
-                pharaohs[team] += 1
-
-            Piece.Type.SPHINX:
-                if not _is_valid_sphinx(board, placement):
-                    return false
-
-                sphinxes[team] += 1
-
-    return (
-        pharaohs == [1, 1]
-        and sphinxes == [1, 1]
-    )
-
-
-func _is_valid_sphinx(
-    board: Board,
-    placement: PiecePlacement
-) -> bool:
-    var expected_position := (
-        Vector2i(0, Board.HEIGHT - 1)
-        if placement.team == Piece.Team.RED
-        else Vector2i(Board.WIDTH - 1, 0)
-    )
-
-    if placement.position != expected_position:
-        return false
-
-    var direction := GameRules.get_direction(
-        placement.orientation
-    )
-
-    return board.is_inside(
-        placement.position + direction
-    )
+    return GameRules.is_valid_board(board)
 
 
 static func demo() -> BoardLayout:

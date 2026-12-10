@@ -39,7 +39,10 @@ func play_move(
     move: Move,
     capture_visual_state: bool = false
 ) -> bool:
-    if is_finished() or move == null:
+    if is_finished() or move == null or edition != GameVariant.Edition.KHET_2:
+        return false
+
+    if not GameRules.is_valid_board(board):
         return false
 
     var success := false
@@ -110,7 +113,7 @@ func _resolve_laser() -> void:
 func get_legal_moves() -> Array[Move]:
     var moves: Array[Move] = []
 
-    if is_finished():
+    if is_finished() or edition != GameVariant.Edition.KHET_2 or not GameRules.is_valid_board(board):
         return moves
 
     for y in range(Board.HEIGHT):
@@ -212,6 +215,9 @@ func copy(include_history: bool = true) -> GameState:
     state.turn_number = turn_number
 
     state._repetitions = _repetitions.duplicate()
+
+    if board_before_laser != null:
+        state.board_before_laser = board_before_laser.copy()
 
     if last_laser != null:
         state.last_laser = LaserEngine.LaserResult.new()

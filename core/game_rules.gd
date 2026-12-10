@@ -30,7 +30,7 @@ static func can_move(
     if piece == null or piece.team != team:
         return false
 
-    if not piece.can_move():
+    if not is_supported_piece(piece) or not piece.can_move():
         return false
 
     if not can_occupy(to, piece.team):
@@ -50,7 +50,7 @@ static func can_swap(
     from: Vector2i,
     to: Vector2i
 ) -> bool:
-    if piece == null or target == null:
+    if not is_supported_piece(piece) or not is_supported_piece(target):
         return false
 
     if piece.type != Piece.Type.SCARAB:
@@ -82,8 +82,14 @@ static func can_rotate(
     if piece == null or piece.team != team:
         return false
 
+    if not is_supported_piece(piece):
+        return false
+
     if piece.type != Piece.Type.SPHINX:
         return true
+
+    if not is_valid_sphinx_position(position, team):
+        return false
 
     var offset := 1 if clockwise else 3
 
@@ -100,6 +106,11 @@ static func can_occupy(
     position: Vector2i,
     team: Piece.Team
 ) -> bool:
+    if position.x < 0 or position.x >= Board.WIDTH or position.y < 0 or position.y >= Board.HEIGHT:
+        return false
+    if team not in [Piece.Team.RED, Piece.Team.SILVER]:
+        return false
+
     var last_x := Board.WIDTH - 1
     var last_y := Board.HEIGHT - 1
 
@@ -205,3 +216,47 @@ static func apply_rotation(
         piece.rotate_counterclockwise()
 
     return true
+
+# Phase 1: only the five Khet 2.0 piece types are playable.
+static func is_supported_piece(piece: Piece) -> bool:
+    return (
+        piece != null
+        and piece.type in [Piece.Type.PHARAOH, Piece.Type.PYRAMID, Piece.Type.SCARAB, Piece.Type.ANUBIS, Piece.Type.SPHINX]
+        and piece.team in [Piece.Team.RED, Piece.Team.SILVER]
+        and int(piece.orientation) in [0, 1, 2, 3]
+        and piece.stack_size == 1
+    )
+
+
+static func is_valid_sphinx_position(position: Vector2i, team: Piece.Team) -> bool:
+    match team:
+        Piece.Team.RED:
+            return position == Vector2i(0, Board.HEIGHT - 1)
+        Piece.Team.SILVER:
+            return position == Vector2i(Board.WIDTH - 1, 0)
+    return false
+
+
+# Allows custom/demo setups with fewer pieces, but not invalid game states.
+static func is_valid_board(board: Board) -> bool:
+    if board == null:
+        return false
+    var pharaohs: Array[int] = [0, 0]
+    var sphinxes: Array[int] = [0, 0]
+    for y in range(Board.HEIGHT):
+        for x in range(Board.WIDTH):
+            var position := Vector2i(x, y)
+            var piece := board.get_piece(position)
+            if piece == null:
+                continue
+            if not is_supported_piece(piece) or not can_occupy(position, piece.team):
+                return false
+            if piece.type == Piece.Type.PHARAOH:
+                pharaohs[piece.team] += 1
+            elif piece.type == Piece.Type.SPHINX:
+                if not is_valid_sphinx_position(position, piece.team):
+                    return false
+                if not board.is_inside(position + get_direction(piece.orientation)):
+                    return false
+                sphinxes[piece.team] += 1
+    return pharaohs == [1, 1] and sphinxes == [1, 1]

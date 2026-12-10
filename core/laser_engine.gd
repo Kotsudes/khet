@@ -6,7 +6,8 @@ enum StopReason {
     DESTROYED,
     BLOCKED,
     LOOP,
-    NO_SPHINX
+    NO_SPHINX,
+    INVALID_BOARD
 }
 
 
@@ -29,6 +30,10 @@ static func fire(
     team: Piece.Team
 ) -> LaserResult:
     var result := LaserResult.new()
+    if board == null or team not in [Piece.Team.RED, Piece.Team.SILVER]:
+        result.reason = StopReason.INVALID_BOARD
+        return result
+
     var origin := find_sphinx(board, team)
 
     if not board.is_inside(origin):
@@ -39,6 +44,10 @@ static func fire(
     var direction := GameRules.get_direction(
         sphinx.orientation
     )
+
+    if not GameRules.is_valid_sphinx_position(origin, team) or direction == Vector2i.ZERO or not board.is_inside(origin + direction):
+        result.reason = StopReason.INVALID_BOARD
+        return result
 
     var position := origin
     var visited: Dictionary = {}
@@ -70,6 +79,10 @@ static func fire(
 
         if piece == null:
             continue
+
+        if not GameRules.is_supported_piece(piece):
+            result.reason = StopReason.INVALID_BOARD
+            return result
 
         match piece.type:
             Piece.Type.PHARAOH:
