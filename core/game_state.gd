@@ -76,7 +76,8 @@ func play_move(
 
     last_laser = LaserEngine.fire(
         board,
-        current_team
+        current_team,
+        edition
     )
 
     _resolve_laser()
@@ -91,12 +92,23 @@ func play_move(
 
 
 func _resolve_laser() -> void:
+    if last_laser == null:
+        return
+
     if last_laser.reason != LaserEngine.StopReason.DESTROYED:
         return
 
-    var destroyed := board.remove_piece(
-        last_laser.destroyed_position
-    )
+    var position := last_laser.destroyed_position
+    var piece := board.get_piece(position)
+
+    if piece == null:
+        return
+
+    # A stacked obelisk loses only its upper piece.
+    if piece.absorb_laser_hit():
+        return
+
+    var destroyed := board.remove_piece(position)
 
     if destroyed == null:
         return
@@ -108,7 +120,6 @@ func _resolve_laser() -> void:
         status = Status.SILVER_WINS
     else:
         status = Status.RED_WINS
-
 
 func get_legal_moves() -> Array[Move]:
     var moves: Array[Move] = []

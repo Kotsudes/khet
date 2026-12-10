@@ -27,25 +27,53 @@ const CARDINALS: Array[Vector2i] = [
 
 static func fire(
     board: Board,
-    team: Piece.Team
+    team: Piece.Team,
+    edition: GameVariant.Edition = GameVariant.Edition.KHET_2
 ) -> LaserResult:
     var result := LaserResult.new()
-    if board == null or team not in [Piece.Team.RED, Piece.Team.SILVER]:
+
+    if (
+        board == null
+        or not GameVariant.is_supported(edition)
+        or team not in [Piece.Team.RED, Piece.Team.SILVER]
+    ):
         result.reason = StopReason.INVALID_BOARD
         return result
 
-    var origin := find_sphinx(board, team)
+    var origin: Vector2i
+    var direction: Vector2i
 
-    if not board.is_inside(origin):
-        result.reason = StopReason.NO_SPHINX
-        return result
+    # Resolve the laser source according to the edition.
+    match edition:
+        GameVariant.Edition.KHET_CLASSIC:
+            origin = GameVariant.get_fixed_laser_origin(team)
+            direction = GameVariant.get_fixed_laser_direction(team)
 
-    var sphinx := board.get_piece(origin)
-    var direction := GameRules.get_direction(
-        sphinx.orientation
-    )
+        GameVariant.Edition.KHET_2:
+            origin = find_sphinx(board, team)
 
-    if not GameRules.is_valid_sphinx_position(origin, team) or direction == Vector2i.ZERO or not board.is_inside(origin + direction):
+            if not board.is_inside(origin):
+                result.reason = StopReason.NO_SPHINX
+                return result
+
+            var sphinx := board.get_piece(origin)
+
+            if not GameRules.is_valid_sphinx_position(origin, team):
+                result.reason = StopReason.INVALID_BOARD
+                return result
+
+            direction = GameRules.get_direction(
+                sphinx.orientation
+            )
+
+        _:
+            result.reason = StopReason.INVALID_BOARD
+            return result
+
+    if (
+        direction == Vector2i.ZERO
+        or not board.is_inside(origin + direction)
+    ):
         result.reason = StopReason.INVALID_BOARD
         return result
 
@@ -58,10 +86,12 @@ static func fire(
         position += direction
         result.path.append(position)
 
+        # The laser exits the playing area.
         if not board.is_inside(position):
             result.reason = StopReason.OUT_OF_BOARD
             return result
 
+        # Detect repeated laser states.
         var key := Vector4i(
             position.x,
             position.y,
@@ -80,7 +110,23 @@ static func fire(
         if piece == null:
             continue
 
-        if not GameRules.is_supported_piece(piece):
+        if not GameVariant.supports_piece(edition, piece.type):
+            result.reason = StopReason.INVALID_BOARD
+            return result
+
+        if piece.team not in [Piece.Team.RED, Piece.Team.SILVER]:
+            result.reason = StopReason.INVALID_BOARD
+            return result
+
+        if int(piece.orientation) not in [0, 1, 2, 3]:
+            result.reason = StopReason.INVALID_BOARD
+            return result
+
+        if piece.type == Piece.Type.OBELISK:
+            if piece.stack_size not in [1, 2]:
+                result.reason = StopReason.INVALID_BOARD
+                return result
+        elif piece.stack_size != 1:
             result.reason = StopReason.INVALID_BOARD
             return result
 
@@ -128,8 +174,12 @@ static func fire(
                     true
                 )
 
-    return result
+            Piece.Type.OBELISK:
+                result.destroyed_position = position
+                result.reason = StopReason.DESTROYED
+                return result
 
+    return result
 
 static func reflect(
     direction: Vector2i,

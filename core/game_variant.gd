@@ -120,3 +120,29 @@ static func get_piece_name(
             return "Obelisk"
 
     return "Unknown"
+
+
+static func get_fixed_laser_origin(
+    team: Piece.Team
+) -> Vector2i:
+    match team:
+        Piece.Team.RED:
+            return Vector2i(0, Board.HEIGHT)
+
+        Piece.Team.SILVER:
+            return Vector2i(Board.WIDTH - 1, -1)
+
+    return Vector2i(-1, -1)
+
+
+static func get_fixed_laser_direction(
+    team: Piece.Team
+) -> Vector2i:
+    match team:
+        Piece.Team.RED:
+            return Vector2i.UP
+
+        Piece.Team.SILVER:
+            return Vector2i.DOWN
+
+    return Vector2i.ZERO
