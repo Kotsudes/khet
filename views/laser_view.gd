@@ -27,8 +27,12 @@ func play(
 
     var trajectory := PackedVector2Array()
 
-    for cell in path:
+    for i in range(path.size()):
+        var cell := path[i]
         var point := board_view.cell_to_center(cell)
+
+        if i == 0:
+            point = board_view.get_laser_point(cell)
 
         trajectory.append(
             to_local(board_view.to_global(point))

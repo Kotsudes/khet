@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cutp2r2gnx27e"]
 
 [ext_resource type="Script" uid="uid://dy4s77hnsc275" path="res://scenes/game/game.gd" id="1_sul5r"]
-[ext_resource type="Script" uid="uid://dk188lsocxwfd" path="res://scenes/board/board_view.gd" id="2_0sr1o"]
-[ext_resource type="Script" uid="uid://di648r8g58fog" path="res://core/game_controller.gd" id="3_kelw5"]
-[ext_resource type="Script" uid="uid://xysr44hjsm61" path="res://scenes/laser/laser_view.gd" id="4_kelw5"]
+[ext_resource type="Script" uid="uid://dk188lsocxwfd" path="res://views/board_view.gd" id="2_0sr1o"]
+[ext_resource type="Script" uid="uid://di648r8g58fog" path="res://controllers/game_controller.gd" id="3_kelw5"]
+[ext_resource type="Script" uid="uid://xysr44hjsm61" path="res://views/laser_view.gd" id="4_kelw5"]
 
 [node name="Game" type="Node2D" unique_id=1145520210]
 script = ExtResource("1_sul5r")

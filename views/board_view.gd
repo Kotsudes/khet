@@ -8,13 +8,15 @@ const DARK_CELL := Color("#28313B")
 const RED_CELL := Color("#683936")
 const SILVER_CELL := Color("#566472")
 
-const GRID_COLOR := Color("#526071")
+const GRID_COLOR := Color("#1C242C")
 const SELECTION_COLOR := Color("#E9C46A")
 const LEGAL_MOVE_COLOR := Color("#79BD9D")
 
 const NO_SELECTION := Vector2i(-1, -1)
 
 @export var cell_size: float = 64.0
+
+var edition: GameVariant.Edition = GameVariant.Edition.KHET_2
 
 var board: Board
 
@@ -34,8 +36,13 @@ func _ready() -> void:
     refresh()
 
 
-func set_board(p_board: Board) -> void:
+func set_board(
+    p_board: Board,
+    p_edition: GameVariant.Edition = GameVariant.Edition.KHET_2
+) -> void:
     board = p_board
+    edition = p_edition
+
     refresh()
 
 
@@ -57,6 +64,8 @@ func _draw() -> void:
     _draw_selection()
     _draw_legal_destinations()
 
+    if GameVariant.uses_fixed_laser(edition):
+        _draw_fixed_lasers()
 
 func _draw_cell(cell: Vector2i) -> void:
     var rect := Rect2(
@@ -70,7 +79,7 @@ func _draw_cell(cell: Vector2i) -> void:
         rect,
         GRID_COLOR,
         false,
-        1.0
+        2.0
     )
 
 
@@ -233,3 +242,70 @@ func _input(event: InputEvent) -> void:
 
     if board.is_inside(cell):
         get_viewport().set_input_as_handled()
+
+func _draw_fixed_lasers() -> void:
+    _draw_fixed_laser(Piece.Team.RED)
+    _draw_fixed_laser(Piece.Team.SILVER)
+
+
+func _draw_fixed_laser(team: Piece.Team) -> void:
+    var center := get_fixed_laser_center(team)
+
+    var direction := Vector2(
+        GameVariant.get_fixed_laser_direction(team)
+    )
+
+    var body_color := (
+        RED_CELL
+        if team == Piece.Team.RED
+        else SILVER_CELL
+    )
+
+    var half := cell_size * 0.16
+
+    var rect := Rect2(
+        center - Vector2.ONE * half,
+        Vector2.ONE * half * 2.0
+    )
+
+    draw_rect(rect, body_color)
+    draw_rect(rect, GRID_COLOR, false, 2.0)
+
+    draw_circle(
+        center,
+        cell_size * 0.08,
+        Color("#FF453A")
+    )
+
+    draw_line(
+        center,
+        center + direction * cell_size * 0.22,
+        Color("#FF453A"),
+        3.0,
+        true
+    )
+
+
+func get_fixed_laser_center(team: Piece.Team) -> Vector2:
+    var origin := GameVariant.get_fixed_laser_origin(team)
+
+    var direction := Vector2(
+        GameVariant.get_fixed_laser_direction(team)
+    )
+
+    return (
+        cell_to_center(origin)
+        + direction * cell_size * 0.25
+    )
+
+
+func get_laser_point(cell: Vector2i) -> Vector2:
+    if GameVariant.uses_fixed_laser(edition):
+        for team: Piece.Team in [
+            Piece.Team.RED,
+            Piece.Team.SILVER
+        ]:
+            if cell == GameVariant.get_fixed_laser_origin(team):
+                return get_fixed_laser_center(team)
+
+    return cell_to_center(cell)

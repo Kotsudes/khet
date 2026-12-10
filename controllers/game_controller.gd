@@ -75,12 +75,9 @@ func select_cell(position: Vector2i) -> void:
         return
 
     if selected_position != NO_SELECTION:
-        if GameRules.can_move(
-            state.board,
-            selected_position,
-            position,
-            state.current_team
-        ):
+        var possible_moves := get_moves_to(position)
+
+        if not possible_moves.is_empty():
             request_move(position)
             return
 
@@ -97,7 +94,6 @@ func select_cell(position: Vector2i) -> void:
     legal_destinations_changed.emit(
         get_legal_destinations()
     )
-
 
 func clear_selection() -> void:
     selected_position = NO_SELECTION
@@ -116,22 +112,39 @@ func get_legal_destinations() -> Array[Vector2i]:
     return GameRules.get_legal_destinations(
         state.board,
         selected_position,
-        state.current_team
+        state.current_team,
+        state.edition
     )
 
-
 func request_move(destination: Vector2i) -> void:
-    if is_animating:
+    if is_animating or state == null:
         return
+
     if selected_position == NO_SELECTION:
         return
 
-    execute_move(
-        Move.translate(
-            selected_position,
-            destination
-        )
-    )
+    var moves := get_moves_to(destination)
+
+    if moves.is_empty():
+        invalid_action.emit()
+        return
+
+    var prefer_unstack := Input.is_key_pressed(KEY_SHIFT)
+
+    if prefer_unstack:
+        for move in moves:
+            if move.kind == Move.Kind.UNSTACK:
+                execute_move(move)
+                return
+
+    # A normal click moves the complete stack.
+    for move in moves:
+        if move.kind == Move.Kind.TRANSLATION:
+            execute_move(move)
+            return
+
+    # Stacking or any other unique legal action.
+    execute_move(moves[0])
 
 
 func request_rotation(clockwise: bool = true) -> void:
@@ -221,3 +234,23 @@ func start_layout(
         return
 
     start_game(configuration)
+
+
+func get_moves_to(destination: Vector2i) -> Array[Move]:
+    var moves: Array[Move] = []
+
+    if state == null or selected_position == NO_SELECTION:
+        return moves
+
+    var legal_moves := state.get_legal_moves_for_piece(
+        selected_position
+    )
+
+    for move in legal_moves:
+        if move.kind == Move.Kind.ROTATION:
+            continue
+
+        if move.destination == destination:
+            moves.append(move)
+
+    return moves
