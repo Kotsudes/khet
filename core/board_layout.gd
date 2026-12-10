@@ -99,3 +99,49 @@ static func demo() -> BoardLayout:
     )
 
     return layout
+
+
+func get_piece_count(
+    team: Piece.Team,
+    type: Piece.Type
+) -> int:
+    var count: int = 0
+
+    for placement in placements:
+        if placement == null:
+            continue
+
+        if placement.team == team and placement.type == type:
+            count += 1
+
+    return count
+
+
+func is_complete() -> bool:
+    if not is_valid():
+        return false
+
+    if edition != GameVariant.Edition.KHET_2:
+        return false
+
+    if placements.size() != 26:
+        return false
+
+    var expected_counts: Dictionary = {
+        Piece.Type.PHARAOH: 1,
+        Piece.Type.SPHINX: 1,
+        Piece.Type.SCARAB: 2,
+        Piece.Type.ANUBIS: 2,
+        Piece.Type.PYRAMID: 7,
+        Piece.Type.OBELISK: 0
+    }
+
+    for team: Piece.Team in [
+        Piece.Team.RED,
+        Piece.Team.SILVER
+    ]:
+        for type: Piece.Type in expected_counts:
+            if get_piece_count(team, type) != expected_counts[type]:
+                return false
+
+    return true

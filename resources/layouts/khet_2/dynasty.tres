@@ -1,8 +1,156 @@
-[gd_resource type="Resource" script_class="BoardLayout" format=3 uid="uid://b7ld76lbou7rg"]
+[gd_resource type="Resource" script_class="BoardLayout" format=3]
 
-[ext_resource type="Script" uid="uid://bn5b1iusa57px" path="res://core/piece_placement.gd" id="1_nwug0"]
-[ext_resource type="Script" uid="uid://c33vixpf8mu15" path="res://core/board_layout.gd" id="2_vxj4f"]
+[ext_resource type="Script" path="res://core/piece_placement.gd" id="1_nwug0"]
+[ext_resource type="Script" path="res://core/board_layout.gd" id="2_vxj4f"]
+
+[sub_resource type="Resource" id="Resource_xk5me"]
+script = ExtResource("1_nwug0")
+position = Vector2i(4, 1)
+type = 0
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_wqwu3"]
+script = ExtResource("1_nwug0")
+position = Vector2i(9, 0)
+type = 4
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_shh00"]
+script = ExtResource("1_nwug0")
+position = Vector2i(4, 0)
+type = 3
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_sy0wb"]
+script = ExtResource("1_nwug0")
+position = Vector2i(4, 2)
+type = 3
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_kvtxr"]
+script = ExtResource("1_nwug0")
+position = Vector2i(3, 2)
+type = 2
+team = 1
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_cae1i"]
+script = ExtResource("1_nwug0")
+position = Vector2i(7, 3)
+type = 2
+team = 1
+
+[sub_resource type="Resource" id="Resource_ewced"]
+script = ExtResource("1_nwug0")
+position = Vector2i(3, 0)
+team = 1
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_h2va1"]
+script = ExtResource("1_nwug0")
+position = Vector2i(4, 4)
+team = 1
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_mnm2q"]
+script = ExtResource("1_nwug0")
+position = Vector2i(5, 0)
+team = 1
+
+[sub_resource type="Resource" id="Resource_o1yco"]
+script = ExtResource("1_nwug0")
+position = Vector2i(5, 2)
+team = 1
+
+[sub_resource type="Resource" id="Resource_fdd0k"]
+script = ExtResource("1_nwug0")
+position = Vector2i(6, 4)
+team = 1
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_hv7mn"]
+script = ExtResource("1_nwug0")
+position = Vector2i(9, 2)
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_obp06"]
+script = ExtResource("1_nwug0")
+position = Vector2i(9, 3)
+team = 1
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_vtofe"]
+script = ExtResource("1_nwug0")
+position = Vector2i(5, 6)
+type = 0
+
+[sub_resource type="Resource" id="Resource_hxj6i"]
+script = ExtResource("1_nwug0")
+position = Vector2i(0, 7)
+type = 4
+
+[sub_resource type="Resource" id="Resource_fgwb4"]
+script = ExtResource("1_nwug0")
+position = Vector2i(5, 7)
+type = 3
+
+[sub_resource type="Resource" id="Resource_sfasp"]
+script = ExtResource("1_nwug0")
+position = Vector2i(5, 5)
+type = 3
+
+[sub_resource type="Resource" id="Resource_blcu4"]
+script = ExtResource("1_nwug0")
+position = Vector2i(6, 5)
+type = 2
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_4vjn2"]
+script = ExtResource("1_nwug0")
+position = Vector2i(2, 4)
+type = 2
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_83iv4"]
+script = ExtResource("1_nwug0")
+position = Vector2i(6, 7)
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_ish5s"]
+script = ExtResource("1_nwug0")
+position = Vector2i(5, 3)
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_ngu3u"]
+script = ExtResource("1_nwug0")
+position = Vector2i(4, 7)
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_upvrr"]
+script = ExtResource("1_nwug0")
+position = Vector2i(4, 5)
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_s45ls"]
+script = ExtResource("1_nwug0")
+position = Vector2i(3, 3)
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_a1810"]
+script = ExtResource("1_nwug0")
+position = Vector2i(0, 5)
+
+[sub_resource type="Resource" id="Resource_mcsaw"]
+script = ExtResource("1_nwug0")
+position = Vector2i(0, 4)
+orientation = 1
 
 [resource]
 script = ExtResource("2_vxj4f")
-metadata/_custom_type_script = "uid://c33vixpf8mu15"
+layout_name = "Dynasty"
+placements = Array[ExtResource("1_nwug0")]([SubResource("Resource_xk5me"), SubResource("Resource_wqwu3"), SubResource("Resource_shh00"), SubResource("Resource_sy0wb"), SubResource("Resource_kvtxr"), SubResource("Resource_cae1i"), SubResource("Resource_ewced"), SubResource("Resource_h2va1"), SubResource("Resource_mnm2q"), SubResource("Resource_o1yco"), SubResource("Resource_fdd0k"), SubResource("Resource_hv7mn"), SubResource("Resource_obp06"), SubResource("Resource_vtofe"), SubResource("Resource_hxj6i"), SubResource("Resource_fgwb4"), SubResource("Resource_sfasp"), SubResource("Resource_blcu4"), SubResource("Resource_4vjn2"), SubResource("Resource_83iv4"), SubResource("Resource_ish5s"), SubResource("Resource_ngu3u"), SubResource("Resource_upvrr"), SubResource("Resource_s45ls"), SubResource("Resource_a1810"), SubResource("Resource_mcsaw")])

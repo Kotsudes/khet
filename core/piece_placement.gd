@@ -1,10 +1,10 @@
 class_name PiecePlacement
 extends Resource
 
-@export var position: Vector2i
-@export var type: Piece.Type
-@export var team: Piece.Team
-@export var orientation: Piece.Facing
+@export var position: Vector2i = Vector2i.ZERO
+@export var type: Piece.Type = Piece.Type.PYRAMID
+@export var team: Piece.Team = Piece.Team.RED
+@export var orientation: Piece.Facing = Piece.Facing.NORTH
 
 
 func _init(

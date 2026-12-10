@@ -12,12 +12,12 @@ signal invalid_action
 signal animation_state_changed(is_animating: bool)
 
 @export var initial_layout: BoardLayout
+var active_layout: BoardLayout
 
 const NO_SELECTION := Vector2i(-1, -1)
 
 var state: GameState
 var selected_position: Vector2i = NO_SELECTION
-
 
 var is_animating: bool = false
 
@@ -29,11 +29,18 @@ func _ready() -> void:
 func start_game(layout: BoardLayout = null) -> void:
     if is_animating:
         return
+
     if layout == null:
         layout = initial_layout
 
     if layout == null:
-        layout = BoardLayout.demo()
+        layout = LayoutRegistry.get_layout(
+            LayoutRegistry.Layout.CLASSIC
+        )
+
+    if layout == null:
+        push_error("No valid starting layout")
+        return
 
     var board := layout.create_board()
 
@@ -41,7 +48,12 @@ func start_game(layout: BoardLayout = null) -> void:
         push_error("Unable to create board")
         return
 
-    state = GameState.new(board, layout.edition)
+    active_layout = layout.duplicate(true) as BoardLayout
+
+    state = GameState.new(
+        board,
+        active_layout.edition
+    )
 
     clear_selection()
 
@@ -188,4 +200,24 @@ func finish_animation() -> void:
 
 
 func restart_game() -> void:
-    start_game()
+    if is_animating:
+        return
+
+    start_game(active_layout)
+
+func start_layout(
+    layout: LayoutRegistry.Layout,
+    edition: GameVariant.Edition = GameVariant.Edition.KHET_2
+) -> void:
+    if is_animating:
+        return
+
+    var configuration := LayoutRegistry.get_layout(
+        layout,
+        edition
+    )
+
+    if configuration == null:
+        return
+
+    start_game(configuration)
