@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BoardLayout" format=3 uid="uid://4csyp3miveem"]
+[gd_resource type="Resource" script_class="BoardLayout" format=3]
 
-[ext_resource type="Script" uid="uid://bn5b1iusa57px" path="res://core/piece_placement.gd" id="1_nwug0"]
-[ext_resource type="Script" uid="uid://c33vixpf8mu15" path="res://core/board_layout.gd" id="2_vxj4f"]
+[ext_resource type="Script" path="res://core/piece_placement.gd" id="1_nwug0"]
+[ext_resource type="Script" path="res://core/board_layout.gd" id="2_vxj4f"]
 
 [sub_resource type="Resource" id="Resource_xk5me"]
 script = ExtResource("1_nwug0")
@@ -154,4 +154,3 @@ orientation = 1
 script = ExtResource("2_vxj4f")
 layout_name = "Dynasty"
 placements = Array[ExtResource("1_nwug0")]([SubResource("Resource_xk5me"), SubResource("Resource_wqwu3"), SubResource("Resource_shh00"), SubResource("Resource_sy0wb"), SubResource("Resource_kvtxr"), SubResource("Resource_cae1i"), SubResource("Resource_ewced"), SubResource("Resource_h2va1"), SubResource("Resource_mnm2q"), SubResource("Resource_o1yco"), SubResource("Resource_fdd0k"), SubResource("Resource_hv7mn"), SubResource("Resource_obp06"), SubResource("Resource_vtofe"), SubResource("Resource_hxj6i"), SubResource("Resource_fgwb4"), SubResource("Resource_sfasp"), SubResource("Resource_blcu4"), SubResource("Resource_4vjn2"), SubResource("Resource_83iv4"), SubResource("Resource_ish5s"), SubResource("Resource_ngu3u"), SubResource("Resource_upvrr"), SubResource("Resource_s45ls"), SubResource("Resource_a1810"), SubResource("Resource_mcsaw")])
-metadata/_custom_type_script = "uid://c33vixpf8mu15"

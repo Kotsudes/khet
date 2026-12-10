@@ -1,8 +1,148 @@
-[gd_resource type="Resource" script_class="BoardLayout" format=3 uid="uid://dhq08ratnvokp"]
+[gd_resource type="Resource" script_class="BoardLayout" format=3]
 
-[ext_resource type="Script" uid="uid://bn5b1iusa57px" path="res://core/piece_placement.gd" id="1_0b42q"]
-[ext_resource type="Script" uid="uid://c33vixpf8mu15" path="res://core/board_layout.gd" id="2_7nyal"]
+[ext_resource type="Script" path="res://core/piece_placement.gd" id="1_85imr"]
+[ext_resource type="Script" path="res://core/board_layout.gd" id="2_nke0b"]
+
+[sub_resource type="Resource" id="Resource_4s1t0"]
+script = ExtResource("1_85imr")
+position = Vector2i(4, 1)
+type = 0
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_iks2s"]
+script = ExtResource("1_85imr")
+position = Vector2i(4, 0)
+type = 5
+team = 1
+stack_size = 2
+
+[sub_resource type="Resource" id="Resource_8qe1p"]
+script = ExtResource("1_85imr")
+position = Vector2i(4, 2)
+type = 5
+team = 1
+stack_size = 2
+
+[sub_resource type="Resource" id="Resource_e5d7v"]
+script = ExtResource("1_85imr")
+position = Vector2i(3, 2)
+type = 2
+team = 1
+
+[sub_resource type="Resource" id="Resource_kf83t"]
+script = ExtResource("1_85imr")
+position = Vector2i(7, 3)
+type = 2
+team = 1
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_cgla7"]
+script = ExtResource("1_85imr")
+position = Vector2i(3, 0)
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_0n780"]
+script = ExtResource("1_85imr")
+position = Vector2i(5, 0)
+team = 1
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_6nkxd"]
+script = ExtResource("1_85imr")
+position = Vector2i(5, 2)
+team = 1
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_5l0p5"]
+script = ExtResource("1_85imr")
+position = Vector2i(9, 2)
+team = 1
+orientation = 1
+
+[sub_resource type="Resource" id="Resource_behpj"]
+script = ExtResource("1_85imr")
+position = Vector2i(9, 3)
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_rmg7p"]
+script = ExtResource("1_85imr")
+position = Vector2i(4, 4)
+team = 1
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_mnc45"]
+script = ExtResource("1_85imr")
+position = Vector2i(6, 4)
+team = 1
+
+[sub_resource type="Resource" id="Resource_icto3"]
+script = ExtResource("1_85imr")
+position = Vector2i(5, 6)
+type = 0
+
+[sub_resource type="Resource" id="Resource_05h88"]
+script = ExtResource("1_85imr")
+position = Vector2i(5, 7)
+type = 5
+orientation = 2
+stack_size = 2
+
+[sub_resource type="Resource" id="Resource_uv6oh"]
+script = ExtResource("1_85imr")
+position = Vector2i(5, 5)
+type = 5
+orientation = 2
+stack_size = 2
+
+[sub_resource type="Resource" id="Resource_8lh1e"]
+script = ExtResource("1_85imr")
+position = Vector2i(6, 5)
+type = 2
+orientation = 2
+
+[sub_resource type="Resource" id="Resource_f3po8"]
+script = ExtResource("1_85imr")
+position = Vector2i(2, 4)
+type = 2
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_dk4d2"]
+script = ExtResource("1_85imr")
+position = Vector2i(6, 7)
+
+[sub_resource type="Resource" id="Resource_0xgky"]
+script = ExtResource("1_85imr")
+position = Vector2i(4, 7)
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_or876"]
+script = ExtResource("1_85imr")
+position = Vector2i(4, 5)
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_twaal"]
+script = ExtResource("1_85imr")
+position = Vector2i(0, 5)
+orientation = 3
+
+[sub_resource type="Resource" id="Resource_yun50"]
+script = ExtResource("1_85imr")
+position = Vector2i(0, 4)
+
+[sub_resource type="Resource" id="Resource_cbi0u"]
+script = ExtResource("1_85imr")
+position = Vector2i(5, 3)
+
+[sub_resource type="Resource" id="Resource_pxnhn"]
+script = ExtResource("1_85imr")
+position = Vector2i(3, 3)
+orientation = 2
 
 [resource]
-script = ExtResource("2_7nyal")
-metadata/_custom_type_script = "uid://c33vixpf8mu15"
+script = ExtResource("2_nke0b")
+layout_name = "Dynasty"
+placements = Array[ExtResource("1_85imr")]([SubResource("Resource_4s1t0"), SubResource("Resource_iks2s"), SubResource("Resource_8qe1p"), SubResource("Resource_e5d7v"), SubResource("Resource_kf83t"), SubResource("Resource_cgla7"), SubResource("Resource_0n780"), SubResource("Resource_6nkxd"), SubResource("Resource_5l0p5"), SubResource("Resource_behpj"), SubResource("Resource_rmg7p"), SubResource("Resource_mnc45"), SubResource("Resource_icto3"), SubResource("Resource_05h88"), SubResource("Resource_uv6oh"), SubResource("Resource_8lh1e"), SubResource("Resource_f3po8"), SubResource("Resource_dk4d2"), SubResource("Resource_0xgky"), SubResource("Resource_or876"), SubResource("Resource_twaal"), SubResource("Resource_yun50"), SubResource("Resource_cbi0u"), SubResource("Resource_pxnhn")])
+edition = 0

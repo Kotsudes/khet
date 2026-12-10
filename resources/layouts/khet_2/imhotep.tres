@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="BoardLayout" format=3 uid="uid://c5n2ocoxo8638"]
+[gd_resource type="Resource" script_class="BoardLayout" format=3]
 
-[ext_resource type="Script" uid="uid://bn5b1iusa57px" path="res://core/piece_placement.gd" id="1_exlbx"]
-[ext_resource type="Script" uid="uid://c33vixpf8mu15" path="res://core/board_layout.gd" id="2_ymex8"]
+[ext_resource type="Script" path="res://core/piece_placement.gd" id="1_exlbx"]
+[ext_resource type="Script" path="res://core/board_layout.gd" id="2_ymex8"]
 
 [sub_resource type="Resource" id="Resource_8giab"]
 script = ExtResource("1_exlbx")
@@ -155,4 +155,3 @@ orientation = 1
 script = ExtResource("2_ymex8")
 layout_name = "Imhotep"
 placements = Array[ExtResource("1_exlbx")]([SubResource("Resource_8giab"), SubResource("Resource_nb00m"), SubResource("Resource_l2lpd"), SubResource("Resource_a2hkc"), SubResource("Resource_cjl12"), SubResource("Resource_nm7kl"), SubResource("Resource_01bmo"), SubResource("Resource_snqw3"), SubResource("Resource_48yw4"), SubResource("Resource_0ql4k"), SubResource("Resource_6nr8h"), SubResource("Resource_3anon"), SubResource("Resource_2byan"), SubResource("Resource_gj3q0"), SubResource("Resource_ud72l"), SubResource("Resource_81y3c"), SubResource("Resource_c0ml1"), SubResource("Resource_ss8s7"), SubResource("Resource_36opd"), SubResource("Resource_6nv3i"), SubResource("Resource_wtjyv"), SubResource("Resource_h8syn"), SubResource("Resource_5ej3a"), SubResource("Resource_lf0vh"), SubResource("Resource_t1afv"), SubResource("Resource_clpmg")])
-metadata/_custom_type_script = "uid://c33vixpf8mu15"
