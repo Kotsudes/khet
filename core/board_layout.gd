@@ -41,18 +41,49 @@ func add_piece(
 
 
 func is_valid() -> bool:
-    if edition != GameVariant.Edition.KHET_2:
+    if not GameVariant.is_supported(edition):
+        printerr("[Layout] Unsupported edition: ", edition)
         return false
 
     var board := Board.new()
+
     for placement in placements:
         if placement == null:
-            return false
-        if not board.place_piece(placement.position, placement.create_piece()):
+            printerr("[Layout] Null placement")
             return false
 
-    return GameRules.is_valid_board(board)
+        var position := placement.position
+        var piece := placement.create_piece()
 
+        if not board.is_inside(position):
+            printerr("[Layout] Out of bounds: ", position)
+            return false
+
+        if not board.is_empty(position):
+            printerr("[Layout] Duplicate position: ", position)
+            return false
+
+        if not GameRules.is_supported_piece(piece, edition):
+            printerr(
+                "[Layout] Unsupported piece at ",
+                position
+            )
+            return false
+
+        if not GameRules.can_occupy(position, piece.team):
+            printerr("[Layout] Forbidden square: ", position)
+            return false
+
+        if not board.place_piece(position, piece):
+            printerr("[Layout] Unable to place piece: ", position)
+            return false
+
+    if not GameRules.is_valid_board(board, edition):
+        printerr("[Layout] Board validation failed")
+        return false
+
+    return true
+    
 
 static func demo() -> BoardLayout:
     var layout := BoardLayout.new()

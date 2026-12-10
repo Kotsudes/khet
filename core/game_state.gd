@@ -39,32 +39,18 @@ func play_move(
     move: Move,
     capture_visual_state: bool = false
 ) -> bool:
-    if is_finished() or move == null or edition != GameVariant.Edition.KHET_2:
+    if is_finished() or move == null:
         return false
 
-    if not GameRules.is_valid_board(board):
+    if not GameRules.is_valid_board(board, edition):
         return false
 
-    var success := false
-
-    match move.kind:
-        Move.Kind.TRANSLATION:
-            success = GameRules.apply_move(
-                board,
-                move.origin,
-                move.destination,
-                current_team
-            )
-
-        Move.Kind.ROTATION:
-            success = GameRules.apply_rotation(
-                board,
-                move.origin,
-                current_team,
-                move.clockwise
-            )
-
-    if not success:
+    if not GameRules.apply_action(
+        board,
+        move,
+        current_team,
+        edition
+    ):
         return false
 
     history.append(move.copy())
@@ -89,7 +75,6 @@ func play_move(
         _record_position()
 
     return true
-
 
 func _resolve_laser() -> void:
     if last_laser == null:
@@ -124,7 +109,10 @@ func _resolve_laser() -> void:
 func get_legal_moves() -> Array[Move]:
     var moves: Array[Move] = []
 
-    if is_finished() or edition != GameVariant.Edition.KHET_2 or not GameRules.is_valid_board(board):
+    if is_finished():
+        return moves
+
+    if not GameRules.is_valid_board(board, edition):
         return moves
 
     for y in range(Board.HEIGHT):
@@ -135,29 +123,30 @@ func get_legal_moves() -> Array[Move]:
             if piece == null or piece.team != current_team:
                 continue
 
-            var destinations := GameRules.get_legal_destinations(
-                board,
-                position,
-                current_team
-            )
-
-            for destination in destinations:
-                moves.append(
-                    Move.translate(position, destination)
-                )
-
-            for clockwise in [true, false]:
-                if GameRules.can_rotate(
+            moves.append_array(
+                GameRules.get_legal_moves_for_piece(
                     board,
                     position,
                     current_team,
-                    clockwise
-                ):
-                    moves.append(
-                        Move.rotate(position, clockwise)
-                    )
+                    edition
+                )
+            )
 
     return moves
+
+
+func get_legal_moves_for_piece(
+    position: Vector2i
+) -> Array[Move]:
+    if is_finished():
+        return []
+
+    return GameRules.get_legal_moves_for_piece(
+        board,
+        position,
+        current_team,
+        edition
+    )
 
 
 func get_position_key() -> String:
